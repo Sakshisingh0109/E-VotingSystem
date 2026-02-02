@@ -30,7 +30,7 @@ public class UserController {
     @PostMapping("/signup")
     public ResponseEntity<UserSignUpResponse> saveUserDetails(@RequestBody @Valid UserSignUpRequest userSignUpRequest) {
 
-        UserSignUpResponse userSignUpResponse= userProfileService.saveUserDetails(userSignUpRequest);
+        UserSignUpResponse userSignUpResponse= userSignUpService.saveUserDetails(userSignUpRequest);
         return new ResponseEntity<>(userSignUpResponse, HttpStatus.CREATED);
     }
     @PostMapping("/login")
