@@ -3,8 +3,6 @@ package com.smile.onlinevoting.entity;
 import jakarta.persistence.*;
 import lombok.Data;
 
-import java.util.Date;
-
 @Data
 @Entity
 public class CandidateDetails {

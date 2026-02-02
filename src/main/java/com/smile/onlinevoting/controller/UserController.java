@@ -14,15 +14,13 @@ import java.util.List;
 @CrossOrigin
 public class UserController {
     private final UserSignUpService userSignUpService;
-    private final UserLoginService userLoginService;
     private final UserProfileService userProfileService;
     private final UserUpdateProfileService userUpdateProfileService;
     private final CandidateListService candidateListService;
     private final VoteService voteService;
 
-    public UserController(UserSignUpService userSignUpService, UserLoginService userLoginService, UserProfileService userProfileService, UserUpdateProfileService userUpdateProfileService, CandidateListService candidateListService, VoteService voteService) {
+    public UserController(UserSignUpService userSignUpService, UserProfileService userProfileService, UserUpdateProfileService userUpdateProfileService, CandidateListService candidateListService, VoteService voteService) {
         this.userSignUpService = userSignUpService;
-        this.userLoginService = userLoginService;
         this.userProfileService = userProfileService;
         this.userUpdateProfileService = userUpdateProfileService;
         this.candidateListService = candidateListService;
@@ -38,7 +36,7 @@ public class UserController {
     @PostMapping("/login")
     public ResponseEntity<UserLoginResponse> userLogin(@RequestBody @Valid UserLoginRequest userLoginRequest){
 
-        UserLoginResponse userLoginResponse=userLoginService.userLogin(userLoginRequest);
+        UserLoginResponse userLoginResponse=userProfileService.userLogin(userLoginRequest);
         return new ResponseEntity<>(userLoginResponse, HttpStatus.ACCEPTED) ;
     }
     @GetMapping("/getProfile")
