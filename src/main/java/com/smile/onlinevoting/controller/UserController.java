@@ -13,16 +13,13 @@ import java.util.List;
 @RequestMapping("/rest/user")
 @CrossOrigin
 public class UserController {
-    private final UserSignUpService userSignUpService;
     private final UserProfileService userProfileService;
-    private final UserUpdateProfileService userUpdateProfileService;
     private final CandidateListService candidateListService;
     private final VoteService voteService;
 
-    public UserController(UserSignUpService userSignUpService, UserProfileService userProfileService, UserUpdateProfileService userUpdateProfileService, CandidateListService candidateListService, VoteService voteService) {
-        this.userSignUpService = userSignUpService;
+    public UserController( UserProfileService userProfileService, CandidateListService candidateListService, VoteService voteService) {
+
         this.userProfileService = userProfileService;
-        this.userUpdateProfileService = userUpdateProfileService;
         this.candidateListService = candidateListService;
         this.voteService = voteService;
     }
@@ -30,7 +27,7 @@ public class UserController {
     @PostMapping("/signup")
     public ResponseEntity<UserSignUpResponse> saveUserDetails(@RequestBody @Valid UserSignUpRequest userSignUpRequest) {
 
-        UserSignUpResponse userSignUpResponse= userSignUpService.saveUserDetails(userSignUpRequest);
+        UserSignUpResponse userSignUpResponse= userProfileService.saveUserDetails(userSignUpRequest);
         return new ResponseEntity<>(userSignUpResponse, HttpStatus.CREATED);
     }
     @PostMapping("/login")
@@ -47,7 +44,7 @@ public class UserController {
     }
     @PatchMapping("/updateProfile")
     public ResponseEntity<UserProfileResponse> updateProfile(@RequestHeader("token") String token, @RequestBody UserUpdateProfileRequest userUpdateProfileRequest){
-        UserProfileResponse updateProfile=userUpdateProfileService.userUpdateProfile(token, userUpdateProfileRequest);
+        UserProfileResponse updateProfile=userProfileService.userUpdateProfile(token, userUpdateProfileRequest);
         return new ResponseEntity<>(updateProfile, HttpStatus.ACCEPTED);
     }
     @GetMapping("/getCandidatesList")

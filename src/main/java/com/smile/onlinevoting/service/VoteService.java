@@ -3,12 +3,15 @@ package com.smile.onlinevoting.service;
 import com.smile.onlinevoting.converter.VoteConverter;
 import com.smile.onlinevoting.dto.VoteRequest;
 import com.smile.onlinevoting.dto.VoteResponse;
+import com.smile.onlinevoting.dto.VoteResultResponse;
 import com.smile.onlinevoting.entity.UserDetails;
 import com.smile.onlinevoting.entity.VoteDetails;
 import com.smile.onlinevoting.repository.CandidateRepository;
 import com.smile.onlinevoting.repository.VoteRepository;
 import com.smile.onlinevoting.util.DateTimeUtils;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class VoteService {
@@ -47,4 +50,15 @@ public class VoteService {
         VoteResponse voteResponse= VoteConverter.voteCandidate();
         return voteResponse;
     }
+
+    public List<VoteResultResponse> getVotes(String token) {
+
+        encodeDecodeService.decodeAdminToken(token);
+
+        List<VoteResultResponse> response=voteRepository.countVotes();
+        return response;
+
+    }
+
+
 }
